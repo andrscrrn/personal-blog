@@ -4,7 +4,7 @@ Live site: https://andrescarreno.co
 
 ## Features
 
-- Astro 5, fully static output with zero client JavaScript by default
+- Astro 7, fully static output with zero client JavaScript by default
 - Tailwind CSS v4 (build-time only), light/dark theme via `prefers-color-scheme`
 - MDX posts with GFM, slugged/autolinked headings
 - Self-hosted subset fonts, all CSS inlined, internal links prefetched
@@ -12,10 +12,11 @@ Live site: https://andrescarreno.co
 
 ## Quick start
 
-1. Install deps: `npm i`
-2. Dev server: `npm run dev`
-3. Add posts: place `.mdx` files in `content/posts/`
-4. Build static site: `npm run build` (outputs to `dist/`), preview it with `npm run preview`
+1. Switch to the Node version in `.nvmrc`: `nvm use`
+2. Install deps: `npm i`
+3. Dev server: `npm run dev`
+4. Add posts: place `.mdx` files in `content/posts/`
+5. Build static site: `npm run build` (outputs to `dist/`), preview it with `npm run preview`
 
 ## Writing posts (MDX)
 

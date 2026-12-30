@@ -1,8 +1,8 @@
 # Architecture
 
-- Astro 5, fully static output (SSG), zero server runtime, zero client JS by default.
+- Astro 7, fully static output (SSG), zero server runtime, zero client JS by default.
 - Content source: MDX files in `content/posts/` and `content/projects/`, loaded via Astro content collections (`src/content.config.ts`).
-- Markdown pipeline: GFM (Astro default) + `rehype-slug` + autolinked headings (configured in `astro.config.mjs`).
+- Markdown pipeline: GFM + `rehype-slug` + autolinked headings, run by the `unified()` processor (configured in `astro.config.mjs`).
 - Styling: Tailwind v4 via `@tailwindcss/vite`, design tokens and post typography in `src/styles/global.css`; dark theme via `prefers-color-scheme` only.
 - Fonts: self-hosted WOFF2 latin subsets in `public/fonts/`, declared in `global.css`, 400 normal preloaded in the layout.
 - Pages:

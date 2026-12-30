@@ -3,11 +3,11 @@
 Purpose: Personal blog as fully static HTML with near-zero client JavaScript, modern editorial UI with light/dark theme, and MDX posts.
 
 ## Stack
-- Framework: Astro 5 (SSG, zero client JS by default)
+- Framework: Astro 7 (SSG, zero client JS by default)
 - Styling: Tailwind CSS v4 via `@tailwindcss/vite` (build-time only, no runtime)
 - Content: MDX (.mdx) in `content/posts/` and `content/projects/` via Astro content collections
 - Theming: CSS `prefers-color-scheme` (no JS theme toggle)
-- Markdown pipeline: GFM (Astro default) + `rehype-slug` + `rehype-autolink-headings`
+- Markdown pipeline: GFM + `rehype-slug` + `rehype-autolink-headings`, run by `unified()` from `@astrojs/markdown-remark` (Astro's default processor does not run rehype plugins)
 - Fonts: self-hosted WOFF2 latin subsets in `public/fonts/` (Newsreader 400/400i/500/600, JetBrains Mono 400), `font-display: swap`, only 400 normal is preloaded
 - Hosting: Cloudflare Pages (project `personal-blog`, builds `npm run build` from `main`, serves `dist/`); caching rules in `public/_headers`
 - Domain: `andrescarreno.co`, registered at Porkbun, DNS on Cloudflare
@@ -37,6 +37,8 @@ Purpose: Personal blog as fully static HTML with near-zero client JavaScript, mo
 - Build (static output to `dist/`): `npm run build`
 - Preview the built site: `npm run preview`
 - Type check: `npm run check`
+- Security audit: `npm run audit`. The `overrides` in `package.json` give `svgo` (an Astro dependency) patched versions of `css-select` and `css-what`; remove them once `svgo` asks for those versions itself
+- Node: pinned in `.nvmrc`, read by both nvm and Cloudflare Pages. Astro raises its minimum even in patch releases (7.5.5 needs 22.23.4), so check it on every upgrade
 - OG images and thumbnails: `npm run optimize:og`
 - Deploy: push to `main`; Cloudflare Pages builds and publishes automatically (previews per branch at `*.personal-blog-vjv.pages.dev`)
 

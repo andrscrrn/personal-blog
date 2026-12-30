@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 import rehypeSlug from "rehype-slug";
@@ -17,14 +18,20 @@ export default defineConfig({
     prefetchAll: true,
     defaultStrategy: "viewport",
   },
+  // Astro's default ("jsx") drops the space between a text and an element on
+  // the next line, such as a project title and its status pill.
+  compressHTML: true,
   markdown: {
-    rehypePlugins: [
-      rehypeSlug,
-      [
-        rehypeAutolinkHeadings,
-        { behavior: "wrap", properties: { className: ["anchor"] } },
+    // Astro's default processor (Sätteri) does not run rehype plugins.
+    processor: unified({
+      rehypePlugins: [
+        rehypeSlug,
+        [
+          rehypeAutolinkHeadings,
+          { behavior: "wrap", properties: { className: ["anchor"] } },
+        ],
       ],
-    ],
+    }),
   },
   integrations: [mdx()],
   build: {
@@ -33,8 +40,10 @@ export default defineConfig({
     inlineStylesheets: "always",
   },
   vite: {
-    // The cast papers over @tailwindcss/vite and Astro bundling two copies
-    // of Vite's Plugin type; the plugin itself works unchanged.
-    plugins: [/** @type {any} */ (tailwindcss())],
+    // Tailwind minifies its own output. A second pass by Vite would target only
+    // the newest browsers and merge `text-decoration` with its thickness, which
+    // Safari ignores before 26.2: post links would lose their line.
+    build: { cssMinify: false },
+    plugins: [tailwindcss({ optimize: { minify: true } })],
   },
 });
