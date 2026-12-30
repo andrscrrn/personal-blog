@@ -145,6 +145,8 @@ button:focus-visible {
 .post-body {
   font-size: 19px;
   line-height: 1.75;
+  /* Long identifiers and URLs break instead of widening the page on phones. */
+  overflow-wrap: break-word;
 }
 
 .post-body > * {
