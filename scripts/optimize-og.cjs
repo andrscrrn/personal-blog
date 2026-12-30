@@ -18,6 +18,9 @@ const POSTS_DIR = path.join(ROOT, 'content', 'posts');
 const MAX_WIDTH = 1200;
 const MAX_SIZE_BYTES = 400 * 1024;
 const THUMB_SIZE = 336;
+// Site-wide fallback written by generate-og-default.cjs, not a post image.
+// BaseLayout links to this PNG, so it must never be converted or deleted.
+const DEFAULT_OG = 'default.png';
 
 async function optimizeOne(inputPath) {
   const ext = path.extname(inputPath).toLowerCase();
@@ -98,6 +101,7 @@ async function main() {
     const full = path.join(OG_DIR, f);
     const stat = fs.statSync(full);
     if (!stat.isFile()) continue;
+    if (f === DEFAULT_OG) continue;
     const ext = path.extname(f).toLowerCase();
     if (!['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) continue;
 
