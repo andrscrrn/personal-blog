@@ -11,8 +11,8 @@
   - Projects index and detail under `src/pages/projects/`.
   - SEO endpoints: `/robots.txt`, `/sitemap.xml`, `/feed.xml` (`src/pages/*.ts`).
 - Client JS: only the Status Ring hover animation (`src/components/StatusRing.astro`, vanilla module) and Astro's ~1 KB prefetch script. Any new interactivity must be an isolated island with lazy hydration, justified in a comment.
-- Deployment: GitHub Actions → Pages. Static output in `dist/`. `public/_headers` carries Cloudflare Pages caching rules.
-- Domain: custom CNAME (`public/CNAME`).
+- Deployment: Cloudflare Pages builds every push and publishes `dist/`: `main` goes to production, other branches to previews. `public/_headers` carries the caching rules.
+- Domain: `andrescarreno.co`, attached to the Pages project, with DNS on Cloudflare. Details in `docs/DEPLOYMENT.md`.
 
 ## Data flow
 - Build-time reads MDX through content collections, validates frontmatter with the Zod schema, and pre-renders every route.
